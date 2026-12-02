@@ -1,6 +1,6 @@
 {
   "name": "midnight-the-curse",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,9 @@
     "preview": "vite preview --host 0.0.0.0",
     "assets": "node scripts/fetch-real-assets.mjs",
     "test": "node --test",
-    "release": "npm test && npm run build"
+    "release": "npm test && npm run build",
+    "assets:textures": "node scripts/fetch-real-assets.mjs --hd --textures-only",
+    "assets:textures:low": "node scripts/fetch-real-assets.mjs --textures-only"
   },
   "dependencies": {
     "three": "0.169.0"

@@ -66,3 +66,6 @@ Expanded mansion by two accessible rooms (Secret archive and Ritual chamber), tw
 
 ## v2.1.0 — Horror UI overhaul
 Responsive split title and console layout, original static SVG Gothic mansion artwork, compact pause screen, working Play/Settings/Guide panels, asset diagnostics summary, and improved HUD hierarchy. No new WebGL effects or gameplay changes. Missing HD materials remain visible as a diagnostic warning; they are not repaired by this UI update. Browser visual verification pending.
+
+## v2.2.0 — Cinematic menu, pause and HUD polish
+Dedicated compact pause console, return-to-title confirmation preserving completed checkpoints, cinematic progress, main-menu fog accents, live battery and stamina meters and threat-state UI. Fixes Poly Haven texture API key lookup (Diffuse/Rough with aliases), adds `npm run assets:textures` (2K textures only, existing models retained) and `npm run assets:textures:low` (1K). Texture downloads and browser UI still require local verification. No extra WebGL context; gameplay and darkness unchanged.

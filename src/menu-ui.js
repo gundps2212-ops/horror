@@ -5,7 +5,7 @@ export function showMenuTab(tab='play'){
 }
 export function setMenuState(state,chapter=0){
  $('menu').dataset.state=state;$('menuPhase').textContent=state==='pause'?'GAME PAUSED':state==='error'?'RECOVERY':state==='result'?'CHAPTER RESULT':'MAIN MENU';
- const index=document.querySelector('.console-index');index.textContent=String(chapter+1).padStart(2,'0')+' / 07';showMenuTab('play');
+ $('pauseContext').hidden=true;if(state==='error')$('diagnostics').open=true;else $('diagnostics').open=false;const index=document.querySelector('.console-index');index.textContent=String(chapter+1).padStart(2,'0')+' / 07';showMenuTab('play');
 }
 export function assetStatusLabel(state){
  $('assetSummary').textContent=state==='ready'?'HD assets ready · details':state==='partial'?'Some HD assets missing · details':state==='loading'?'Loading HD assets…':'Fallback graphics · details';
