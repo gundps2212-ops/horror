@@ -11,3 +11,5 @@
 #packBtn{position:absolute;right:155px;top:15px;pointer-events:auto;padding:12px} .panel{position:absolute;inset:12% 15%;z-index:7;background:#171418f7;border:1px solid #856e61;box-shadow:0 0 0 100vmax #0009;padding:25px;overflow:auto} .panel label{display:block;margin:12px} .panel button{margin:8px 5px}#packList{white-space:pre-wrap;line-height:1.7}#storm{position:absolute;inset:0;pointer-events:none;opacity:0;background:#a0bbd3;z-index:2}@media(max-width:600px){#packBtn{right:136px;top:10px;padding:9px;font-size:11px}.panel{inset:8% 5%}}
 
 #fps{position:absolute;right:16px;top:64px;font-size:11px;color:#a7b7a9}#assetStatus{max-width:min(580px,90%);overflow-wrap:anywhere;line-height:1.5}#assetStatus.missing{color:#eeb68c}#ending button{display:block;width:100%;max-width:300px;margin:15px auto}
+
+#ghostStatus{font-size:11px;color:#d9b5a1;margin-top:5px;letter-spacing:.08em}#subtitle{position:absolute;left:12%;right:12%;bottom:17%;text-align:center;font-size:15px;color:#e7dcd0;text-shadow:0 1px 5px #000}#subtitle:empty{display:none}body.mobile #subtitle{bottom:21%;font-size:12px}
