@@ -1,13 +1,14 @@
 {
   "name": "midnight-the-curse",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "assets": "node scripts/fetch-real-assets.mjs"
+    "assets": "node scripts/fetch-real-assets.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "three": "0.169.0"

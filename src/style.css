@@ -13,3 +13,5 @@
 #fps{position:absolute;right:16px;top:64px;font-size:11px;color:#a7b7a9}#assetStatus{max-width:min(580px,90%);overflow-wrap:anywhere;line-height:1.5}#assetStatus.missing{color:#eeb68c}#ending button{display:block;width:100%;max-width:300px;margin:15px auto}
 
 #ghostStatus{font-size:11px;color:#d9b5a1;margin-top:5px;letter-spacing:.08em}#subtitle{position:absolute;left:12%;right:12%;bottom:17%;text-align:center;font-size:15px;color:#e7dcd0;text-shadow:0 1px 5px #000}#subtitle:empty{display:none}body.mobile #subtitle{bottom:21%;font-size:12px}
+
+#ghostStatus{font-weight:600}#subtitle{background:#08080a80;border-radius:4px;padding:5px 12px;max-width:620px;margin:auto}#subtitle:empty{display:none}

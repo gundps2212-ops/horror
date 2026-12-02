@@ -28,8 +28,8 @@ export function realModel(key,height){
  if(![s.x,s.y,s.z,center.x,center.y,center.z].every(Number.isFinite)||s.y<.00001||s.y/Math.max(s.x,s.z,.00001)<.05)return null;
  const offset=new T.Group();offset.position.set(-center.x,-bounds.min.y,-center.z);offset.add(model);
  const wrap=new T.Group();wrap.add(offset);wrap.scale.setScalar(height/s.y);
- const root=new T.Group();root.add(wrap);let mixer=null,actions={};if(g.animations.length){mixer=new T.AnimationMixer(model);for(const clip of g.animations){const k=clip.name.toLowerCase();if(k.includes('idle'))actions.idle=mixer.clipAction(clip);if(k.includes('walk'))actions.walk=mixer.clipAction(clip);if(k.includes('run'))actions.run=mixer.clipAction(clip);}if(!Object.keys(actions).length)actions.idle=mixer.clipAction(g.animations[0]);}
+ const root=new T.Group();root.add(wrap);let mixer=null,actions={};if(g.animations.length){mixer=new T.AnimationMixer(model);for(const clip of g.animations){const k=clip.name.toLowerCase();if(k.includes('idle'))actions.idle=mixer.clipAction(clip);if(k.includes('walk'))actions.walk=mixer.clipAction(clip);if(k.includes('run'))actions.run=mixer.clipAction(clip);if(/attack|strike|lunge/.test(k)){actions.attack=mixer.clipAction(clip);actions.attack.setLoop(T.LoopOnce,1);actions.attack.clampWhenFinished=true;}}if(!Object.keys(actions).length)actions.idle=mixer.clipAction(g.animations[0]);}
  return{root,mixer,actions,current:null,key};
  }catch(e){console.warn('Model fallback',key,e);return null;}
 }
-export function animateModel(m,dt,moving=false,fast=false){if(!m?.mixer)return;const a=(moving?(fast?m.actions.run:m.actions.walk):m.actions.idle)||m.actions.walk||m.actions.idle||m.actions.run;if(a&&m.current!==a){m.current?.fadeOut(.18);a.reset().fadeIn(.18).play();m.current=a;}m.mixer.update(dt);}
+export function animateModel(m,dt,moving=false,fast=false,attacking=false){if(!m?.mixer)return;const a=(attacking&&m.actions.attack)|| (moving?(fast?(m.actions.run||m.actions.walk):m.actions.walk):m.actions.idle)||m.actions.walk||m.actions.idle||m.actions.run;if(a&&m.current!==a){m.current?.fadeOut(.18);a.reset().fadeIn(.18).play();m.current=a;}m.mixer.update(dt);}
