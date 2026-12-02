@@ -27,3 +27,43 @@
 #roomViewControls{position:absolute;top:21%;left:50%;transform:translateX(-50%);width:min(440px,90%);text-align:center;pointer-events:none}#searchStatus{color:#eed4a9;background:#100d0ce0;border:1px solid #6c5846;border-radius:5px;padding:8px;font-size:12px;letter-spacing:.07em}.viewButtons{display:flex;justify-content:center;gap:6px;margin:6px 0}.viewButtons button{pointer-events:auto;padding:8px 12px;font-size:12px}#roomViewControls small{color:#e1d8ce;font-size:11px}body.mobile #roomViewControls{top:25%}
 
 #chapterOptions{width:min(380px,90%);margin:auto}#chapterOptions .vol{margin:4px auto}#chapterOptions button{margin:4px auto}#achievements{font-size:11px;color:#c1ac83;margin:4px}#bonusAnswer{display:block;margin:10px 0;padding:9px;max-width:100%}#menu .auto{letter-spacing:.14em}#menu{overflow-y:auto}
+
+/* Ultimate Horror interface: static artwork, no additional WebGL context. */
+#menu{display:block;padding:0;text-align:left;isolation:isolate;background:#090b0e;overflow:auto;touch-action:pan-y}
+#menu .menu-art,#menu .menu-grain{position:fixed;inset:0;pointer-events:none;z-index:-1}
+#menu .menu-art{background:linear-gradient(90deg,rgba(5,7,10,.96) 0%,rgba(5,7,10,.65) 38%,rgba(5,7,10,.25) 70%,rgba(5,7,10,.57) 100%),url('/menu-estate.svg') center right/cover no-repeat}
+#menu .menu-grain{background:radial-gradient(ellipse at 70% 55%,transparent 25%,#0008 90%);opacity:.9}
+#menu[data-state=pause]{background:rgba(6,7,9,.85)}#menu[data-state=pause] .menu-art{opacity:.35}
+.studio-bar,.menu-footer{display:flex;align-items:center;gap:12px;padding:24px clamp(20px,5vw,80px);font-size:11px;letter-spacing:.2em;color:#b5a8a2}
+.studio-mark{font-size:25px;color:#b65350}.studio-bar b{font-weight:400;color:#f1e7dc}.edition{margin-left:auto;color:#8f8883}
+.menu-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,410px);gap:clamp(28px,6vw,95px);align-items:center;width:min(1450px,100%);margin:0 auto;padding:clamp(24px,6vh,75px) clamp(20px,6vw,92px);min-height:calc(100dvh - 140px)}
+.title-side{align-self:center}.eyebrow{font-size:10px;letter-spacing:.27em;color:#bb9c8e;display:flex;align-items:center;gap:10px}.eyebrow span{width:24px;height:1px;background:#ad5650}
+#menu h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(48px,6.4vw,112px);letter-spacing:.03em;font-weight:500;line-height:.88;margin:25px 0 20px;text-shadow:0 4px 32px #000,0 0 40px #9ba5b21a;color:#f2e9df}
+#menu h1 em{display:block;font-family:system-ui,sans-serif;font-weight:400;font-size:.28em;letter-spacing:.53em;color:#c75e59;margin-top:22px}
+.title-rule{width:85px;height:2px;background:#91433c;margin:28px 0}#intro{max-width:420px;font-size:16px;line-height:1.65;color:#d2c8c1;margin:0}.tagline{margin:35px 0 0;font-size:10px;letter-spacing:.31em;color:#a3857b}
+.menu-console{background:linear-gradient(145deg,#15191bee,#0b0e11f2);border:1px solid #55413a;border-top:2px solid #8c4a43;padding:22px 24px;box-shadow:0 20px 70px #0009;min-width:0}
+.console-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#c4a89b;font-size:10px;letter-spacing:.2em;padding-bottom:18px}.console-index{color:#766964}
+.menu-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #55413a;gap:0;margin-bottom:18px}
+#menu .menu-tabs button{width:100%;margin:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#aaa19c;padding:10px 5px;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+#menu .menu-tabs button[aria-pressed=true]{border-bottom-color:#c46b63;color:#f4e3d6}
+#menu .menu-panel{min-width:0}.menu-panel h2{font-family:Georgia,serif;font-size:19px;font-weight:400;color:#d8c6b9;margin:0 0 18px}.action-stack{display:grid;gap:8px}
+#menu .action-stack button,#menu #chapterReplay,#menu #safeMode{width:100%;margin:0;min-height:43px;text-align:left;padding:11px 15px;border-radius:2px;background:#171719;border:1px solid #59433e;color:#e2d7ce;letter-spacing:.035em}
+#menu .action-stack .primary-action{background:linear-gradient(100deg,#863a35,#552526);border-color:#b26659;color:#fff4e7;font-weight:600}#menu .action-stack .primary-action::after{content:'›';float:right;color:#f0c0a6}
+#menu .action-stack button:hover:not(:disabled),#menu #chapterReplay:hover{border-color:#c78b75;background:#382423}
+#menu[data-state=pause] #start{background:#171719;border-color:#59433e;font-weight:400}#menu[data-state=pause] #start::after{content:''}
+#menu button:focus-visible,#menu select:focus-visible,#menu summary:focus-visible{outline:2px solid #d7a28c;outline-offset:3px}
+#menu #chapterOptions{width:100%;margin:17px 0 0;border-top:1px solid #3b302d;padding-top:12px}#menu .vol{display:grid;grid-template-columns:minmax(90px,1fr) minmax(100px,1.2fr);gap:12px;align-items:center;margin:8px 0;color:#c5b8ae;font-size:12px}
+#menu .vol select,#menu #quality{width:100%!important;margin:0!important;padding:9px 7px!important;border-radius:2px;background:#101316;border:1px solid #51433d;font-size:12px}
+#menu .vol input[type=range]{width:100%;margin:0;accent-color:#bb625a}#menu .check-setting{display:flex;margin:16px 0;gap:10px}
+#menu #chapterReplay{margin-top:7px;font-size:12px}#menu #achievements{margin:9px 0 0;color:#ad9a7e}
+.system-status{border-top:1px solid #3d322d;margin-top:17px;padding-top:10px}.system-line{display:flex;gap:8px;align-items:center}.status-dot{width:6px;height:6px;border-radius:50%;background:#8eaa92;flex-shrink:0}.system-line:has(.failed) .status-dot{background:#e68570}
+#menu #bootStatus{max-width:100%;margin:0;font-size:11px;color:#b3c2b3}#menu #bootStatus.failed{color:#f3a38c}
+#menu #safeMode{margin-top:8px;border-color:#bc966f}.system-status details{font-size:11px;margin-top:9px;color:#a99e96;overflow-wrap:anywhere}.system-status summary{cursor:pointer;color:#bbb0a9}.system-status details[data-status=partial] summary,.system-status details[data-status=fallback] summary{color:#d8ae81}#menu #assetStatus{max-width:100%;font-size:11px;line-height:1.5}.muted{font-size:12px;line-height:1.6;color:#a99e96}
+.key-grid{display:grid;grid-template-columns:minmax(75px,auto) 1fr;gap:9px 13px;align-items:center;font-size:12px;color:#ccc0b6}.key-grid kbd{background:#101215;border:1px solid #504039;border-radius:3px;padding:4px 7px;color:#e4c2ad;text-align:center}
+.menu-footer{justify-content:space-between;flex-wrap:wrap;padding-top:8px;font-size:9px;letter-spacing:.13em}.menu-footer a{color:#cbb5a5;text-decoration:none}.menu-footer a:hover{text-decoration:underline}
+.hud-mission,.hud-vitals{width:fit-content;max-width:min(520px,70vw);background:linear-gradient(90deg,#090b0dd9,#090b0d24);border-left:2px solid #93605b;padding:10px 12px;box-sizing:border-box}.hud-vitals{margin-top:9px;max-width:min(420px,85vw);border-left-color:#6d6d61;padding:7px 12px}
+#hud #chapter{font-size:12px;letter-spacing:.07em;color:#e6d1bd}#hud #objective{max-width:100%;font-size:13px;color:#f2e9e0;line-height:1.4}#hud #stats{max-width:100%;font-size:11px;color:#bdb6ad;line-height:1.4}#hud #health{margin-top:0}#hud #guideWrap{font-size:12px}#hud #cross{font-size:12px;opacity:.55}
+.panel,#journal{background:linear-gradient(135deg,#181719f7,#0c1014f7);border-color:#695047;border-top:2px solid #ad5b53;border-radius:2px}.panel h2,#journal h2{font-family:Georgia,serif;font-weight:400;letter-spacing:.08em;color:#e2c7b3}
+@media(max-width:800px){.menu-layout{grid-template-columns:1fr;gap:24px;min-height:auto;padding:25px 20px}.title-side{max-width:100%}.menu-console{width:100%;max-width:520px;margin:auto}#menu h1{font-size:clamp(48px,11vw,82px)}#menu h1 em{margin-top:16px}.title-rule{margin:20px 0}.tagline{display:none}.studio-bar{padding:15px 20px;letter-spacing:.1em}.edition{font-size:9px}.menu-footer{padding:14px 20px}.hud-mission{margin-top:45px;max-width:92vw}.hud-vitals{max-width:92vw}.hud-mission,.hud-vitals{padding:6px 9px}#hud #chapter{font-size:10px}#hud #objective{font-size:11px}#hud #stats{font-size:10px}}
+@media(max-height:600px) and (min-width:801px){.menu-layout{padding-top:12px;padding-bottom:12px;min-height:auto}.studio-bar{padding-top:12px;padding-bottom:12px}.menu-console{padding:14px 19px}#menu h1{font-size:clamp(45px,6vw,85px)}}
+@media(prefers-reduced-motion:reduce){#menu *{transition:none!important;animation:none!important}}
