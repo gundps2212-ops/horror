@@ -12,3 +12,6 @@ Opening procedural bedroom cinematic (sleeping protagonist, knock, wake), flashl
 
 ## Sound and survival update
 Original Web Audio synthesis: wind/drone, footsteps, heartbeat, knock, creaks, breath, distinct ghost cues with stereo panning, pickup and escape sounds. Volume slider and pause ambience. Easy chapters have 3 lives, middle chapters 2, final 1; hit cooldown, threat meter, objective guide for chapters 1–4, case journal (J or Journal button). No recorded screams/voices or actual audio files. Browser runtime not verified in the development environment.
+
+## v0.5 Mansion & panic
+Chapter 1 replaces random maze with connected ground-floor bedroom/living room/kitchen, a stair flight rising 3.4 m to an elevated wing with study/bathroom/storage, corridors and proximity-animated door panels. Player and ghost heights follow the stair slope; relics placed in specific rooms and guide follows grid waypoints. Exterior cinematic before bedroom awakening. Stronger synthesized audio, panic vignette/FOV/breathing and refined procedural ghost proportions. Remaining six maps retain previous layouts. Furniture and doors are decorative (grid-based wall collision); upper wing is laterally offset, not stacked over the ground floor. Real scanned character/architecture assets and browser performance testing remain outstanding.
