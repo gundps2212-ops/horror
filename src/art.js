@@ -1,9 +1,11 @@
 // Original procedural surface art. No network requests or asset packs required.
 import * as T from 'three';
+import {realSurface} from './real-assets.js';
 const rand=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
 function canvas(size){const c=document.createElement('canvas');c.width=c.height=size;return c;}
 function tex(c,color=true){const t=new T.CanvasTexture(c);if(color)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;}
 export function surface(kind,seed=1){
+ const physical=realSurface(kind);if(physical)return physical;
  const r=rand(seed),c=canvas(512),g=c.getContext('2d'),b=canvas(512),h=b.getContext('2d');
  const colors={plaster:'#82756b',wood:'#60483b',tile:'#89857a',cloth:'#6b6762',brick:'#62534b',roof:'#38383b',skin:'#a99b90'};g.fillStyle=colors[kind]||colors.plaster;g.fillRect(0,0,512,512);h.fillStyle='#858585';h.fillRect(0,0,512,512);
  for(let i=0;i<21000;i++){let x=r()*512,y=r()*512,w=1+r()*5,v=r()*80|0;g.fillStyle=r()<.5?'rgba(15,9,5,'+(r()*.12)+')':'rgba(220,208,185,'+(r()*.12)+')';g.fillRect(x,y,w,1+r()*4);h.fillStyle='rgba('+v+','+v+','+v+',.16)';h.fillRect(x,y,w,1+r()*3);}
