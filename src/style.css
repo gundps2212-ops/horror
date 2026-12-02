@@ -21,3 +21,5 @@
 #torchBtn{position:absolute;right:255px;top:15px;pointer-events:auto;padding:12px}#hideStatus{margin-top:7px;font-size:12px;color:#e3bc90;letter-spacing:.09em}#hideStatus:empty{display:none}#torchBtn[aria-pressed=true],#pauseTorch[aria-pressed=true],#light[aria-pressed=true]{border-color:#c9b28b;color:#f2ddaf}body.mobile #torchBtn{display:none}body.mobile #actions button{font-size:12px;min-width:80px}@media(max-width:760px){#torchBtn{top:55px;right:12px;padding:8px;font-size:12px}#fps{top:95px}}
 
 #experimentalEffects{width:auto;accent-color:#a63744}#game canvas{background:#080c12}
+
+#hideBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:13%;pointer-events:auto;padding:10px 18px;color:#ecd1a8;background:#171311e8;border-color:#8c7455;max-width:85%;white-space:normal}#hideMask{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;box-shadow:inset 0 0 110px 38px #000;transition:opacity .2s}body.mobile #hideBtn{bottom:19%;font-size:12px}

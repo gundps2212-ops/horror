@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {searchRoom} from '../src/hiding.js';
+const args={hidden:true,lit:false,tracking:true,arrived:false,atExit:false};
+test('pursuer approaches, searches on arrival, then leaves',()=>{const s={};assert.equal(searchRoom(s,1,args),'approach');assert.equal(searchRoom(s,10,args),'approach');assert.equal(searchRoom(s,1,{...args,arrived:true}),'approach');assert.equal(searchRoom(s,5,args),'inspect');assert.equal(searchRoom(s,.6,args),'leave');assert.equal(searchRoom(s,1,{...args,atExit:true}),'leave');assert.equal(searchRoom(s,1,args),'clear');});
+test('light exposes hiding player and exit resets search',()=>{const s={};assert.equal(searchRoom(s,1,{...args,tracking:false}),'normal');assert.equal(searchRoom(s,1,args),'approach');assert.equal(searchRoom(s,1,{...args,lit:true}),'exposed');assert.equal(searchRoom(s,1,{...args,hidden:false}),'normal');});
