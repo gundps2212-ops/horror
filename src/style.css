@@ -15,3 +15,5 @@
 #ghostStatus{font-size:11px;color:#d9b5a1;margin-top:5px;letter-spacing:.08em}#subtitle{position:absolute;left:12%;right:12%;bottom:17%;text-align:center;font-size:15px;color:#e7dcd0;text-shadow:0 1px 5px #000}#subtitle:empty{display:none}body.mobile #subtitle{bottom:21%;font-size:12px}
 
 #ghostStatus{font-weight:600}#subtitle{background:#08080a80;border-radius:4px;padding:5px 12px;max-width:620px;margin:auto}#subtitle:empty{display:none}
+
+#bootStatus{color:#c5c5ba;font-size:12px;max-width:min(680px,90%);overflow-wrap:anywhere;margin:3px}#bootStatus.failed{color:#ffb59d}#safeMode{border-color:#b68b63}#menu h1{text-shadow:0 6px 40px #7c242a55}
