@@ -18,5 +18,6 @@ export class HorrorAudio {
  case 'pickup':this.tone(440,550,.17,.055*v,'sine');this.tone(660,880,.22,.05*v,'sine',.12);break;
  case 'click':this.hiss(2200,.065,.12*v);break;
  case 'escape':this.tone(130,260,.7,.09*v);this.tone(195,390,.8,.06*v,'sine',.15);break;
+ case 'slam':this.tone(95,25,.32,.28*v,'triangle',0,pan);this.hiss(420,.28,.38*v,0,pan);this.hiss(1300,.13,.10*v,.04,pan);break;
  case 'creak':this.tone(170,88,.7,.075*v,'triangle',0,pan);this.hiss(580,.75,.16*v,0,pan,3);break;
  }}}
