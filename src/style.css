@@ -19,3 +19,5 @@
 #bootStatus{color:#c5c5ba;font-size:12px;max-width:min(680px,90%);overflow-wrap:anywhere;margin:3px}#bootStatus.failed{color:#ffb59d}#safeMode{border-color:#b68b63}#menu h1{text-shadow:0 6px 40px #7c242a55}
 
 #torchBtn{position:absolute;right:255px;top:15px;pointer-events:auto;padding:12px}#hideStatus{margin-top:7px;font-size:12px;color:#e3bc90;letter-spacing:.09em}#hideStatus:empty{display:none}#torchBtn[aria-pressed=true],#pauseTorch[aria-pressed=true],#light[aria-pressed=true]{border-color:#c9b28b;color:#f2ddaf}body.mobile #torchBtn{display:none}body.mobile #actions button{font-size:12px;min-width:80px}@media(max-width:760px){#torchBtn{top:55px;right:12px;padding:8px;font-size:12px}#fps{top:95px}}
+
+#experimentalEffects{width:auto;accent-color:#a63744}#game canvas{background:#080c12}
