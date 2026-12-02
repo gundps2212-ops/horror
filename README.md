@@ -9,3 +9,6 @@ This is an untested prototype with procedural mesh silhouettes and textures, not
 
 ## v0.3 — Awakening
 Opening procedural bedroom cinematic (sleeping protagonist, knock, wake), flashlight pickup, seven connected narrative chapter cards, automatic Easy–Nightmare progression, score and checkpoint persistence, initial ghost grace period and revised procedural ghost anatomy/cloth/hair. Points: flashlight 50, relic 100, survival 10/sec capped at timer, one hiding bonus 50/chapter, escape 500, caught rolls back chapter points and deducts 100. Press Space or Skip intro to bypass cinematic. No external 3D assets; still requires browser/device testing.
+
+## Sound and survival update
+Original Web Audio synthesis: wind/drone, footsteps, heartbeat, knock, creaks, breath, distinct ghost cues with stereo panning, pickup and escape sounds. Volume slider and pause ambience. Easy chapters have 3 lives, middle chapters 2, final 1; hit cooldown, threat meter, objective guide for chapters 1–4, case journal (J or Journal button). No recorded screams/voices or actual audio files. Browser runtime not verified in the development environment.
