@@ -69,3 +69,6 @@ Responsive split title and console layout, original static SVG Gothic mansion ar
 
 ## v2.2.0 — Cinematic menu, pause and HUD polish
 Dedicated compact pause console, return-to-title confirmation preserving completed checkpoints, cinematic progress, main-menu fog accents, live battery and stamina meters and threat-state UI. Fixes Poly Haven texture API key lookup (Diffuse/Rough with aliases), adds `npm run assets:textures` (2K textures only, existing models retained) and `npm run assets:textures:low` (1K). Texture downloads and browser UI still require local verification. No extra WebGL context; gameplay and darkness unchanged.
+
+## v2.3.0 — Mobile beta readiness
+Independent multi-touch joystick, right swipe camera, hold-to-run (no implicit sprint), contextual interact/hide/leave controls, crouch toggle, touch sensitivity and optional fullscreen. Safe-area layouts for portrait and landscape, compact HUD and scrollable menus. Pointer cancellation, visibility and pause transitions clear movement; backgrounding pauses active play. Mobile uses direct rendering, bounded device pixel ratio and releases intro exterior resources after cutscene. PC controls remain. Device touch, memory and full gameplay testing pending; browser fullscreen availability varies. For lower-memory deployments prefer 1K assets (`npm run assets:textures:low`).
