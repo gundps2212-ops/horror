@@ -3,7 +3,7 @@ import * as T from 'three';
 export function addInteriorDetails(scene,C,rise,rooms,valid,wood,cloth,panel,quality){
  const brass=new T.MeshStandardMaterial({color:0x806747,metalness:.62,roughness:.55});
  const frame=new T.MeshStandardMaterial({color:0x382c25,roughness:.82});
- const nightGlass=new T.MeshStandardMaterial({color:0x263a4b,emissive:0x304f69,emissiveIntensity:.30,roughness:.36});
+ const nightGlass=new T.MeshStandardMaterial({color:0x263a4b,emissive:0x304f69,emissiveIntensity:.035,roughness:.36});
  function add(geo,mat,x,y,z,ry=0){const o=new T.Mesh(geo,mat);o.position.set(x,rise(x)+y,z);o.rotation.y=ry;o.receiveShadow=true;scene.add(o);return o;}
  function box(x,y,z,w,h,d,m){return add(new T.BoxGeometry(w,h,d),m,x,y,z);}
  // Wainscoting follows room boundaries, with the original doors left unobstructed.
@@ -29,7 +29,7 @@ export function addInteriorDetails(scene,C,rise,rooms,valid,wood,cloth,panel,qua
   }
  }
  // Decorative antique wall lamps with warm self-illuminated glass, not new light sources.
- const amber=new T.MeshStandardMaterial({color:0xb09568,emissive:0xd19850,emissiveIntensity:.38,roughness:.52});
+ const amber=new T.MeshStandardMaterial({color:0xb09568,emissive:0xd19850,emissiveIntensity:0,roughness:.52});
  for(const [x,z,sign] of [[5,2,-1],[5,6,-1],[5,9,-1],[8,2,1],[8,6,1],[8,9,1]]){
   if(valid(x+sign,z))continue;const X=x*C+sign*1.55,Z=z*C;
   box(X,2.12,Z,.12,.31,.19,brass);box(X-sign*.19,2.06,Z,.38,.06,.06,brass);

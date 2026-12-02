@@ -26,6 +26,9 @@ for(const [name,title,fallback] of [
  const url=match?.glb?new URL(match.glb,'https://models.codelove.in/').href:fallback;
  await attempt(name,async()=>{const path='models/'+name+'.glb';await file(url,path);const b=await readFile(resolve(root,path));if(b.toString('ascii',0,4)!=='glTF')throw Error('Not a GLB');manifest.models[name]='/real-assets/'+path;});
 }
+for(const [name,slug] of [['humanSleep','daniel-3d-person-lying-flat-820f78f4'],['humanSit','daniel-3d-person-sitting-up-in-bed-62bad5ed']]){
+ await attempt(name,async()=>{const path='models/'+name+'.glb';await file('https://www.innerscene.com/api/library/'+slug+'/download',path);const b=await readFile(resolve(root,path));if(b.length<20||b.toString('ascii',0,4)!=='glTF'||b.readUInt32LE(4)!==2||b.readUInt32LE(8)!==b.length){await import('node:fs/promises').then(fs=>fs.unlink(resolve(root,path)));throw Error('Invalid GLB download; retry installer');}manifest.models[name]='/real-assets/'+path;});
+}
 await writeFile(resolve(root,'manifest.json.tmp'),JSON.stringify(manifest,null,2));await rename(resolve(root,'manifest.json.tmp'),resolve(root,'manifest.json'));
 console.log('Downloaded material sets: '+Object.keys(manifest.textures).length+', models: '+Object.keys(manifest.models).length);
 if(!manifest.textures.wood||!manifest.textures.plaster||!manifest.models.woman){console.warn('Some required assets failed. Check internet and retry npm run assets. The game falls back to procedural art.');process.exitCode=1;}

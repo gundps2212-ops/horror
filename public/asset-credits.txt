@@ -10,3 +10,5 @@ The Human Deer by ceeleste — https://models.codelove.in/models/ghosts-human-de
 Poly Haven CC0 additions: Wooden Bookshelf Worn, Vintage Telephone Wall Clock.
 
 V1.0.6: Poly Haven CC0: Gothic Cabinet 01 (https://polyhaven.com/a/GothicCabinet_01), Wooden Table 01 (https://polyhaven.com/a/WoodenTable_01), Dark Paneled Wood (https://polyhaven.com/a/dark_paneled_wood).
+
+V1.1.0: Daniel lying flat and sitting up in bed by Innerscene, adapted from MakeHuman assets, CC0 1.0. https://www.innerscene.com/tools/library/3d-parts/daniel-3d-person-lying-flat-820f78f4 and https://www.innerscene.com/tools/library/3d-parts/daniel-3d-person-sitting-up-in-bed-62bad5ed. Static poses fitted to the bedroom scene.
