@@ -51,3 +51,6 @@ Seven physical hiding props in the mansion (wardrobe, low bed, screens, cupboard
 
 ## v1.0.4 — Hidden room view
 While hiding, an independent fixed room camera starts near a room corner and allows unrestricted horizontal rotation with mouse drag, arrow keys, mobile look area or left/right buttons. V toggles between wide room view and the original close hiding view. Player position, torch, detection and attack use the original player camera, not the spectator camera. Status distinguishes approach, inspection, retreat and completed search; still check the room before exiting. Standard rendering for the room view avoids extra render passes. This is a gameplay observer camera, not a physical view through a wardrobe slit. Browser validation pending.
+
+## v1.0.5 — Room-to-room search
+After inspecting a hiding location, ghosts walk to a retreat waypoint and continue to reachable other rooms (or zones outside the mansion), inspecting each for 4.5 seconds. The cleared room is excluded from this search route. Unhiding does not discard the patrol; a 2.5-second quiet-exit window suppresses ordinary visual reacquisition. Sprint noise or visible flashlight can still expose the player; afterward a forward-facing sight cone can reacquire a visible player. Combat and walking speed retained. Browser gameplay/path validation pending.
