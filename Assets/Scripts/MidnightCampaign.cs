@@ -44,7 +44,7 @@ public class MidnightCampaign : MonoBehaviour {
     }
     AudioClip Tone(string id,float seconds,float hz,bool harsh){
         int rate=22050,n=(int)(rate*seconds); float[] data=new float[n];
-        for(int i=0;i<n;i++){float t=(float)i/rate;float envelope=harsh?Mathf.Exp(-t*5):.55f+.25f*Mathf.Sin(2*Mathf.PI*t/seconds);data[i]=envelope*(.35f*Mathf.Sin(2*Mathf.PI*hz*t)+.14f*Mathf.Sin(2*Mathf.PI*hz*1.51f*t)+(harsh?.12f*Random.Range(-1f,1f):0));}
+        for(int i=0;i<n;i++){float t=(float)i/rate;float envelope=harsh?Mathf.Exp(-t*5):.55f+.25f*Mathf.Sin(2*Mathf.PI*t/seconds);data[i]=envelope*(.35f*Mathf.Sin(2*Mathf.PI*hz*t)+.14f*Mathf.Sin(2*Mathf.PI*hz*1.51f*t)+(harsh ? .12f*Random.Range(-1f,1f):0));}
         var clip=AudioClip.Create(id,n,1,rate,false);clip.SetData(data,0);return clip;
     }
     Material Mat(Color c){var shader=Shader.Find("Standard");if(shader==null)shader=Shader.Find("Universal Render Pipeline/Lit");if(shader==null)shader=Shader.Find("Unlit/Color");var m=new Material(shader);m.color=c;if(m.HasProperty("_Glossiness"))m.SetFloat("_Glossiness",.13f);mats.Add(m);return m;}
@@ -145,7 +145,7 @@ public class MidnightCampaign : MonoBehaviour {
         stamina=Mathf.Clamp(stamina+(sprint&&move.magnitude>.1f?-18:12)*dt,0,100);
         noise=move.magnitude*speed;
         controller.height=crouch?1.15f:1.7f;controller.center=new Vector3(0,controller.height*.5f,0);
-        cam.transform.localPosition=Vector3.Lerp(cam.transform.localPosition,new Vector3(0,hidden?.65f:crouch?1.02f:1.52f,0),dt*8);
+        cam.transform.localPosition=Vector3.Lerp(cam.transform.localPosition,new Vector3(0,hidden ? .65f:crouch ? 1.02f:1.52f,0),dt*8);
         verticalSpeed=controller.isGrounded?-2:verticalSpeed-18*dt;
         controller.Move((player.right*move.x+player.forward*move.y).normalized*Mathf.Min(1,move.magnitude)*speed*dt+Vector3.up*verticalSpeed*dt);
         if(torchOn&&!hidden)energy=Mathf.Max(0,energy-dt*.30f);
@@ -160,7 +160,7 @@ public class MidnightCampaign : MonoBehaviour {
     }
     void UpdateEnemy(Enemy e,float dt){
         var delta=player.position-e.root.position;float dist=delta.magnitude;
-        bool sight=!hidden&&dist<13&&!Physics.Linecast(e.root.position+Vector3.up*1.1f,player.position+Vector3.up*.8f);
+        RaycastHit hit; bool blocked=Physics.Linecast(e.root.position+Vector3.up*1.1f,player.position+Vector3.up*.8f,out hit)&&hit.transform!=player; bool sight=!hidden&&dist<13&&!blocked;
         bool hear=!hidden&&noise>2.1f&&dist<(e.kind==2?16:10);
         bool chase=sight||hear||(!hidden&&dist<2.2f);
         e.special-=dt;
