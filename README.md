@@ -54,3 +54,6 @@ While hiding, an independent fixed room camera starts near a room corner and all
 
 ## v1.0.5 — Room-to-room search
 After inspecting a hiding location, ghosts walk to a retreat waypoint and continue to reachable other rooms (or zones outside the mansion), inspecting each for 4.5 seconds. The cleared room is excluded from this search route. Unhiding does not discard the patrol; a 2.5-second quiet-exit window suppresses ordinary visual reacquisition. Sprint noise or visible flashlight can still expose the player; afterward a forward-facing sight cone can reacquire a visible player. Combat and walking speed retained. Browser gameplay/path validation pending.
+
+## v1.0.6 — Gothic interior art
+Added detailed arched window surfaces, fabric pleats, lower wall paneling, antique wall sconce geometry and bedroom furniture trim. Optional CC0 Gothic Cabinet 01, Wooden Table 01 and Dark Paneled Wood PBR maps are downloaded with npm run assets -- --hd; furniture models are fitted within the old decoration footprints. High/Ultra use a soft flashlight projection texture. No additional shadow-casting lights or new postprocessing dependency; direct rendering remains default. No changes to chase, hiding or room search logic. These are visual improvements, not a fully scanned house or new character models. Download and browser checks pending.

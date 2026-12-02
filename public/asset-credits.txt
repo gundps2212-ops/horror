@@ -8,3 +8,5 @@ Additional Poly Haven CC0 assets: Old Hall HDRI, Vintage Cabinet 01, Vintage Gra
 Smiley Horror Monster by Bento — https://models.codelove.in/models/ghosts-smiley-horror-monster/ — CC BY 4.0; integrated and scaled as Crawler.
 The Human Deer by ceeleste — https://models.codelove.in/models/ghosts-human-deer/ — CC BY 4.0; integrated and scaled as Shadow.
 Poly Haven CC0 additions: Wooden Bookshelf Worn, Vintage Telephone Wall Clock.
+
+V1.0.6: Poly Haven CC0: Gothic Cabinet 01 (https://polyhaven.com/a/GothicCabinet_01), Wooden Table 01 (https://polyhaven.com/a/WoodenTable_01), Dark Paneled Wood (https://polyhaven.com/a/dark_paneled_wood).
